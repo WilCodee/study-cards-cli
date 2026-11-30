@@ -8,6 +8,14 @@
 
 **Input**: User description: "Create a minimalist CLI application called study-cards-cli for practicing with flashcards from the terminal using Markdown files. The user should be able to load a questions.md file containing questions and answers, start an interactive review session from the terminal, answer questions, and receive immediate feedback indicating whether the answer is correct or incorrect. Upon completion, the application should display a summary showing the total number of questions, as well as the number of correct and incorrect answers. If there are errors in the first round, the application should automatically run a second round consisting only of the questions that were answered incorrectly. The system should prioritize simplicity, ease of use, and ease of maintenance."
 
+## Clarifications
+
+### Session 2026-11-30
+
+- Q: When answering a question, should the learner be able to type more than one line before submitting? → A: Single line: Enter submits the answer immediately.
+- Q: When the expected answer contains accented characters, should an answer typed without the accents still count as correct? → A: Ignore diacritics: "cafe" counts as correct for "café".
+- Q: Which language should the tool's own messages use — the questions, feedback, summaries, and errors? → A: English messages; deck content stays as written.
+
 ## User Scenarios & Testing *(mandatory)*
 
 ### User Story 1 - Review a deck from start to finish (Priority: P1)
@@ -105,8 +113,8 @@ message, a non-zero exit status, and never enters the interactive loop.
 - **Duplicate questions**: two cards ask the same question; both are asked and both
   count toward the totals.
 - **Answer formatting**: the expected answer has leading/trailing whitespace, mixed
-  case, or internal line breaks; a learner answer that differs only in case or
-  surrounding whitespace is still accepted.
+  case, or internal line breaks; a learner answer that differs only in case,
+  accents, or surrounding whitespace is still accepted.
 - **Multi-paragraph answers**: an answer spans several paragraphs or includes a
   list; all of it is shown when the learner gets the question wrong.
 - **Headings inside answers**: a heading inside a fenced code block is part of the
@@ -142,7 +150,8 @@ message, a non-zero exit status, and never enters the interactive loop.
 - **FR-006**: The system MUST refuse to start a session when the deck contains no
   usable cards.
 - **FR-007**: The system MUST present questions one at a time and wait for the
-  learner's answer before showing the next one.
+  learner's answer before showing the next one. The learner MUST answer with a
+  single line of text, submitted by pressing Enter.
 - **FR-008**: The system MUST display the learner's position in the current round
   (for example, "Question 3 of 10").
 - **FR-009**: The system MUST give feedback immediately after each submitted
@@ -150,8 +159,8 @@ message, a non-zero exit status, and never enters the interactive loop.
 - **FR-010**: When an answer is incorrect, the system MUST show the expected answer
   in the same feedback message.
 - **FR-011**: The system MUST treat an answer as correct when it matches the
-  expected answer ignoring case and leading/trailing whitespace, and treating any
-  run of whitespace or line break as a single space.
+  expected answer ignoring case, accents and diacritics, and leading/trailing
+  whitespace, and treating any run of whitespace or line break as a single space.
 - **FR-012**: The system MUST record an empty submission as an incorrect answer.
 - **FR-013**: At the end of each round, the system MUST display a summary with the
   total number of questions in that round, the number correct, and the number
@@ -218,8 +227,11 @@ message, a non-zero exit status, and never enters the interactive loop.
 - **Card syntax**: a level-2 heading is the question and the content up to the next
   level-2 heading is the answer. This keeps the file readable as a normal Markdown
   document and avoids a custom delimiter syntax.
-- **Matching rule**: comparison is case-insensitive and whitespace-normalized. No
-  fuzzy matching, synonyms, or multiple accepted answers in this version.
+- **Matching rule**: comparison ignores case, accents, and diacritics, and
+  normalizes whitespace. No fuzzy matching, synonyms, or multiple accepted answers
+  in this version.
+- **Answer input**: the learner submits one line per answer, so answers that span
+  multiple paragraphs are compared against that single line.
 - **Order**: cards are asked in file order. Shuffling is out of scope.
 - **Rounds**: exactly one retry round, as described in the request. Repeating until
   mastery, spaced repetition, scoring history, and persistence of results are out of
