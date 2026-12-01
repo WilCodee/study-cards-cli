@@ -1,4 +1,4 @@
----
+﻿---
 
 description: "Task list for Terminal Flashcard Review Session"
 ---
@@ -33,13 +33,13 @@ Single project at repository root: `src/`, `tests/`, `specs/` per
 
 **Purpose**: Project initialization and toolchain
 
-- [ ] T001 Initialize the pnpm project in `package.json`: name `study-cards-cli`, `"type": "module"`, `"bin": { "study-cards": "dist/cli.js" }`, `"files": ["dist"]`, `"engines": { "node": ">=22.12.0" }`, a pinned `"packageManager"`, and scripts `dev`, `build`, `start`, `test`, `lint`, `format`, `typecheck`
-- [ ] T002 [P] Configure TypeScript in `tsconfig.json`: `strict: true`, `module`/`moduleResolution: nodenext`, `target: ES2023`, `rootDir: src`, `outDir: dist`, `declaration: false`
-- [ ] T003 [P] Configure Vitest in `vitest.config.ts`: `environment: 'node'`, include `tests/**/*.test.ts`
-- [ ] T004 [P] Configure ESLint in `eslint.config.js` (flat config, typescript-eslint recommended + eslint-config-prettier) and Prettier in `.prettierrc.json` (`singleQuote`, `printWidth: 100`, `trailingComma: all`, `endOfLine: lf`)
-- [ ] T005 [P] Add `.gitignore` covering `node_modules/`, `dist/`, `coverage/`
-- [ ] T006 Install dev dependencies with `pnpm add -D typescript vitest @types/node eslint @eslint/js typescript-eslint eslint-config-prettier prettier` and commit `pnpm-lock.yaml` (depends on T001)
-- [ ] T007 Create the CI workflow in `.github/workflows/ci.yml`: Node 22, `pnpm install --frozen-lockfile`, `pnpm lint`, `pnpm typecheck`, `pnpm test` on push and pull request, failing the job on any error (constitution §Development Workflow & Quality Gates; depends on T001 and T006)
+- [X] T001 Initialize the pnpm project in `package.json`: name `study-cards-cli`, `"type": "module"`, `"bin": { "study-cards": "dist/cli.js" }`, `"files": ["dist"]`, `"engines": { "node": ">=22.12.0" }`, a pinned `"packageManager"`, and scripts `dev`, `build`, `start`, `test`, `lint`, `format`, `typecheck`
+- [X] T002 [P] Configure TypeScript in `tsconfig.json`: `strict: true`, `module`/`moduleResolution: nodenext`, `target: ES2023`, `rootDir: src`, `outDir: dist`, `declaration: false`
+- [X] T003 [P] Configure Vitest in `vitest.config.ts`: `environment: 'node'`, include `tests/**/*.test.ts`
+- [X] T004 [P] Configure ESLint in `eslint.config.js` (flat config, typescript-eslint recommended + eslint-config-prettier) and Prettier in `.prettierrc.json` (`singleQuote`, `printWidth: 100`, `trailingComma: all`, `endOfLine: lf`)
+- [X] T005 [P] Add `.gitignore` covering `node_modules/`, `dist/`, `coverage/`
+- [X] T006 Install dev dependencies with `pnpm add -D typescript vitest @types/node eslint @eslint/js typescript-eslint eslint-config-prettier prettier` and commit `pnpm-lock.yaml` (depends on T001)
+- [X] T007 Create the CI workflow in `.github/workflows/ci.yml`: Node 22, `pnpm install --frozen-lockfile`, `pnpm lint`, `pnpm typecheck`, `pnpm test` on push and pull request, failing the job on any error (constitution Â§Development Workflow & Quality Gates; depends on T001 and T006)
 
 ---
 
@@ -48,19 +48,19 @@ Single project at repository root: `src/`, `tests/`, `specs/` per
 **Purpose**: Pure domain pieces every user story depends on. No I/O may appear in
 `src/core/**` (constitution Principle IV).
 
-**⚠️ CRITICAL**: No user story work can begin until this phase is complete
+**âš ï¸ CRITICAL**: No user story work can begin until this phase is complete
 
-- [ ] T008 Create domain types in `src/core/types.ts` exactly as defined in data-model.md: `Card.question`, `Card.answer`, `Card.line`, `Card.index`; `Deck.path`, `Deck.title`, `Deck.cards`; `DeckError.code`, `DeckError.line`, `DeckError.message`; `ParseResult` union; `AnswerResult.verdict`, `.submitted`, `.expected`, `.cardIndex`
-- [ ] T009 Implement `normalize()` and `isCorrect()` in `src/core/evaluator.ts` following the comparison rules in `contracts/deck-format.md` (NFD, strip `\p{M}`, lowercase, collapse whitespace, trim; empty submission never matches)
-- [ ] T010 [P] Write unit tests for the evaluator in `tests/unit/evaluator.test.ts`: case differences, accented vs unaccented, whitespace runs and line breaks, and empty and whitespace-only submissions. Assert only what FR-011 defines; do not assert punctuation behavior until FR-011 states it (see A1 in the analysis report)
-- [ ] T011 Implement `parseDeck()` in `src/core/deck-parser.ts` per `contracts/deck-format.md`: BOM strip, CRLF/CR normalization, fenced-code tracking, level-2 ATX heading boundaries with trailing-hash stripping, optional level-1 title, and collection of all `DeckError`s with 1-based `line` values
-- [ ] T012 [P] Write table-driven unit tests for the parser in `tests/unit/deck-parser.test.ts`: minimal deck, multi-paragraph answers, `##` inside a fenced block, CRLF input, BOM input, empty question, empty answer, and cardless deck
+- [X] T008 Create domain types in `src/core/types.ts` exactly as defined in data-model.md: `Card.question`, `Card.answer`, `Card.line`, `Card.index`; `Deck.path`, `Deck.title`, `Deck.cards`; `DeckError.code`, `DeckError.line`, `DeckError.message`; `ParseResult` union; `AnswerResult.verdict`, `.submitted`, `.expected`, `.cardIndex`
+- [X] T009 Implement `normalize()` and `isCorrect()` in `src/core/evaluator.ts` following the comparison rules in `contracts/deck-format.md` (NFD, strip `\p{M}`, lowercase, collapse whitespace, trim; empty submission never matches)
+- [X] T010 [P] Write unit tests for the evaluator in `tests/unit/evaluator.test.ts`: case differences, accented vs unaccented, whitespace runs and line breaks, and empty and whitespace-only submissions. Assert only what FR-011 defines; do not assert punctuation behavior until FR-011 states it (see A1 in the analysis report)
+- [X] T011 Implement `parseDeck()` in `src/core/deck-parser.ts` per `contracts/deck-format.md`: BOM strip, CRLF/CR normalization, fenced-code tracking, level-2 ATX heading boundaries with trailing-hash stripping, optional level-1 title, and collection of all `DeckError`s with 1-based `line` values
+- [X] T012 [P] Write table-driven unit tests for the parser in `tests/unit/deck-parser.test.ts`: minimal deck, multi-paragraph answers, `##` inside a fenced block, CRLF input, BOM input, empty question, empty answer, and cardless deck
 
 **Checkpoint**: Core domain is complete, pure, and covered by unit tests
 
 ---
 
-## Phase 3: User Story 1 - Review a deck from start to finish (Priority: P1) 🎯 MVP
+## Phase 3: User Story 1 - Review a deck from start to finish (Priority: P1) ðŸŽ¯ MVP
 
 **Goal**: Load a deck, ask one question at a time, give immediate right/wrong
 feedback with the expected answer, and print a round summary.
@@ -69,21 +69,21 @@ feedback with the expected answer, and print a round summary.
 correctly and one incorrectly, and confirm three prompts with positions, three
 immediate verdicts, and a summary of `3 questions, 2 correct, 1 incorrect`.
 
-### Tests for User Story 1 ⚠️
+### Tests for User Story 1 âš ï¸
 
 > Write these tests FIRST and confirm they fail before implementing
 
-- [ ] T013 [P] [US1] Write failing unit tests for the single-round session in `tests/unit/session.test.ts`: cards asked in deck order, `nextCard()` returns `null` at the end, `submit()` yields `AnswerResult.verdict` per data-model.md, and `RoundSummary.total`/`correct`/`incorrect` stay consistent
-- [ ] T014 [P] [US1] Write the integration test for a full single-round session in `tests/integration/cli-session.test.ts` using `spawnSync`, a temp deck from `mkdtemp`, and piped answers; assert prompt text, feedback lines, summary line, exit code `0`, and that feedback for each answer is emitted before the next prompt is written (SC-002)
+- [X] T013 [P] [US1] Write failing unit tests for the single-round session in `tests/unit/session.test.ts`: cards asked in deck order, `nextCard()` returns `null` at the end, `submit()` yields `AnswerResult.verdict` per data-model.md, and `RoundSummary.total`/`correct`/`incorrect` stay consistent
+- [X] T014 [P] [US1] Write the integration test for a full single-round session in `tests/integration/cli-session.test.ts` using `spawnSync`, a temp deck from `mkdtemp`, and piped answers; assert prompt text, feedback lines, summary line, exit code `0`, and that feedback for each answer is emitted before the next prompt is written (SC-002)
 
 ### Implementation for User Story 1
 
-- [ ] T015 [US1] Implement the `Session` class for a single round in `src/core/session.ts` with `nextCard()`, `submit()`, `isFinished()`, and `report()`, honoring `data-model.md` `Round.number`, `Round.cards`, `Round.position`, `Round.results`, `RoundSummary.round`, and `RoundSummary.missed`; no imports from `node:fs`, `node:readline`, or `node:process`
-- [ ] T016 [P] [US1] Implement argument parsing and help text in `src/cli/args.ts` using `node:util` `parseArgs` (`deck-path` positional defaulting to `./questions.md` per FR-002, `--help`/`-h`, `--version`/`-v`, `strict: true`, at most one positional)
-- [ ] T017 [P] [US1] Implement the renderer in `src/cli/render.ts`: question block with `Question N of M`, `Correct!`, `Incorrect. Expected: <answer>`, round summary, help text, and a `paint()` helper gated on `process.stdout.isTTY` and `NO_COLOR`
-- [ ] T018 [US1] Implement deck loading and the readline adapter in `src/cli/io.ts`: read UTF-8 with `node:fs/promises`, resolve paths with `node:path`, expose `ask()`, `write()`, `error()`, and `close()` over `node:readline/promises`
-- [ ] T019 [US1] Implement the session loop in `src/cli/main.ts`: parse args, load the deck, drive `Session`, render feedback, print the final report, and return exit code `0` on success
-- [ ] T020 [US1] Wire interrupt and end-of-input handling in `src/cli/main.ts` and `src/cli/io.ts`: on `SIGINT` close readline, print `Interrupted. Answered N of M questions.` to stderr, exit `130`; on EOF at the prompt end the session cleanly so the terminal is never left in a broken state (constitution Principle III)
+- [X] T015 [US1] Implement the `Session` class for a single round in `src/core/session.ts` with `nextCard()`, `submit()`, `isFinished()`, and `report()`, honoring `data-model.md` `Round.number`, `Round.cards`, `Round.position`, `Round.results`, `RoundSummary.round`, and `RoundSummary.missed`; no imports from `node:fs`, `node:readline`, or `node:process`
+- [X] T016 [P] [US1] Implement argument parsing and help text in `src/cli/args.ts` using `node:util` `parseArgs` (`deck-path` positional defaulting to `./questions.md` per FR-002, `--help`/`-h`, `--version`/`-v`, `strict: true`, at most one positional)
+- [X] T017 [P] [US1] Implement the renderer in `src/cli/render.ts`: question block with `Question N of M`, `Correct!`, `Incorrect. Expected: <answer>`, round summary, help text, and a `paint()` helper gated on `process.stdout.isTTY` and `NO_COLOR`
+- [X] T018 [US1] Implement deck loading and the readline adapter in `src/cli/io.ts`: read UTF-8 with `node:fs/promises`, resolve paths with `node:path`, expose `ask()`, `write()`, `error()`, and `close()` over `node:readline/promises`
+- [X] T019 [US1] Implement the session loop in `src/cli/main.ts`: parse args, load the deck, drive `Session`, render feedback, print the final report, and return exit code `0` on success
+- [X] T020 [US1] Wire interrupt and end-of-input handling in `src/cli/main.ts` and `src/cli/io.ts`: on `SIGINT` close readline, print `Interrupted. Answered N of M questions.` to stderr, exit `130`; on EOF at the prompt end the session cleanly so the terminal is never left in a broken state (constitution Principle III)
 
 **Checkpoint**: User Story 1 is fully functional and independently testable
 
@@ -98,15 +98,15 @@ those cards and show both rounds in the final report.
 exactly those two in original order, then a final report lists both rounds and the
 still-missed cards.
 
-### Tests for User Story 2 ⚠️
+### Tests for User Story 2 âš ï¸
 
-- [ ] T021 [P] [US2] Write failing unit tests for round composition in `tests/unit/session.test.ts`: round 2 equals round-1 incorrect cards in deck order, no round 2 when everything is correct, session ends after round 2, and `RoundSummary.missed` and `SessionReport.stillMissed` match `data-model.md`
+- [X] T021 [P] [US2] Write failing unit tests for round composition in `tests/unit/session.test.ts`: round 2 equals round-1 incorrect cards in deck order, no round 2 when everything is correct, session ends after round 2, and `RoundSummary.missed` and `SessionReport.stillMissed` match `data-model.md`
 
 ### Implementation for User Story 2
 
-- [ ] T022 [US2] Implement retry-round logic in `src/core/session.ts`: build round 2 from incorrect results, start it automatically after the round-1 summary, and finish the session after round 2 regardless of remaining errors, keeping `data-model.md` `Round.number`, `Round.cards`, `Round.position`, `Round.results`, and `RoundSummary.missed` accurate
-- [ ] T023 [US2] Render the retry announcement, the combined two-round final report, and the `Still to review:` list (or the all-correct line) in `src/cli/render.ts`, driven by `SessionReport.rounds`, `SessionReport.stillMissed`, and `SessionReport.deckTotal` per `data-model.md`
-- [ ] T024 [P] [US2] Write the integration test for the retry flow in `tests/integration/cli-retry.test.ts`: two wrong answers out of five, assert round-2 membership, ordering, both summaries, and exit code `0`
+- [X] T022 [US2] Implement retry-round logic in `src/core/session.ts`: build round 2 from incorrect results, start it automatically after the round-1 summary, and finish the session after round 2 regardless of remaining errors, keeping `data-model.md` `Round.number`, `Round.cards`, `Round.position`, `Round.results`, and `RoundSummary.missed` accurate
+- [X] T023 [US2] Render the retry announcement, the combined two-round final report, and the `Still to review:` list (or the all-correct line) in `src/cli/render.ts`, driven by `SessionReport.rounds`, `SessionReport.stillMissed`, and `SessionReport.deckTotal` per `data-model.md`
+- [X] T024 [P] [US2] Write the integration test for the retry flow in `tests/integration/cli-retry.test.ts`: two wrong answers out of five, assert round-2 membership, ordering, both summaries, and exit code `0`
 
 **Checkpoint**: User Stories 1 and 2 both work independently
 
@@ -121,15 +121,15 @@ named file, the offending line, and correct exit codes.
 question that has no answer; each prints an actionable message, exits non-zero, and
 never shows a prompt.
 
-### Tests for User Story 3 ⚠️
+### Tests for User Story 3 âš ï¸
 
-- [ ] T025 [P] [US3] Write failing integration tests in `tests/integration/cli-errors.test.ts`: missing file (`ENOENT`), path that is a directory (`EISDIR`), cardless deck, card with no answer, several malformed cards at once, unknown flag, and two positionals; assert stderr content, empty stdout before the prompt, and exit codes `1` or `2`
+- [X] T025 [P] [US3] Write failing integration tests in `tests/integration/cli-errors.test.ts`: missing file (`ENOENT`), path that is a directory (`EISDIR`), cardless deck, card with no answer, several malformed cards at once, unknown flag, and two positionals; assert stderr content, empty stdout before the prompt, and exit codes `1` or `2`
 
 ### Implementation for User Story 3
 
-- [ ] T026 [US3] Map filesystem failures to user-facing errors in `src/cli/io.ts`: distinguish not found, directory, and permission denied, and return a `DeckError`-shaped result instead of throwing
-- [ ] T027 [US3] Render validation errors in `src/cli/render.ts` using `DeckError.code`, `DeckError.line`, and `DeckError.message`: one block per error naming the file and line (omitting the line when it is `0`), plus a short syntax example for `EMPTY_DECK` and `EMPTY_ANSWER`
-- [ ] T028 [US3] Wire failure exit codes in `src/cli/main.ts`: `1` for load and validation failures, `2` for usage errors, and never start the session when any error is present
+- [X] T026 [US3] Map filesystem failures to user-facing errors in `src/cli/io.ts`: distinguish not found, directory, and permission denied, and return a `DeckError`-shaped result instead of throwing
+- [X] T027 [US3] Render validation errors in `src/cli/render.ts` using `DeckError.code`, `DeckError.line`, and `DeckError.message`: one block per error naming the file and line (omitting the line when it is `0`), plus a short syntax example for `EMPTY_DECK` and `EMPTY_ANSWER`
+- [X] T028 [US3] Wire failure exit codes in `src/cli/main.ts`: `1` for load and validation failures, `2` for usage errors, and never start the session when any error is present
 
 **Checkpoint**: All three user stories are independently functional
 
@@ -139,11 +139,11 @@ never shows a prompt.
 
 **Purpose**: Documentation, scale validation, and final gates
 
-- [ ] T029 [P] Add the example deck `questions.md`, the usage section of `README.md` (install, one-command run, card syntax, exit codes), and `CHANGELOG.md` with the initial `1.0.0` entry (constitution §Development Workflow & Quality Gates)
-- [ ] T030 [P] Add the scale test in `tests/integration/cli-scale.test.ts`: 200 generated cards, piped answers, assert completion and correct totals, and assert startup stays within the 200 ms goal recorded in `plan.md` §Technical Context (SC-007)
-- [ ] T031 Add the read-only assertion to `tests/integration/cli-session.test.ts`: hash the deck before and after a session and after an interrupt, and assert it is unchanged (FR-017)
-- [ ] T032 Verify `src/core/**` imports no `node:fs`, `node:readline`, or `node:process`, and that no runtime dependency was added to `package.json`
-- [ ] T033 Run every scenario in `specs/001-flashcard-review/quickstart.md` against the `dist/cli.js` output from `pnpm build`, then run `pnpm lint`, `pnpm typecheck`, and `pnpm test`; fix any discrepancy found in `src/` or `tests/`
+- [X] T029 [P] Add the example deck `questions.md`, the usage section of `README.md` (install, one-command run, card syntax, exit codes), and `CHANGELOG.md` with the initial `1.0.0` entry (constitution Â§Development Workflow & Quality Gates)
+- [X] T030 [P] Add the scale test in `tests/integration/cli-scale.test.ts`: 200 generated cards, piped answers, assert completion and correct totals, and assert startup stays within the 200 ms goal recorded in `plan.md` Â§Technical Context (SC-007)
+- [X] T031 Add the read-only assertion to `tests/integration/cli-session.test.ts`: hash the deck before and after a session and after an interrupt, and assert it is unchanged (FR-017)
+- [X] T032 Verify `src/core/**` imports no `node:fs`, `node:readline`, or `node:process`, and that no runtime dependency was added to `package.json`
+- [X] T033 Run every scenario in `specs/001-flashcard-review/quickstart.md` against the `dist/cli.js` output from `pnpm build`, then run `pnpm lint`, `pnpm typecheck`, and `pnpm test`; fix any discrepancy found in `src/` or `tests/`
 
 ---
 
@@ -153,14 +153,14 @@ never shows a prompt.
 
 - **Setup (Phase 1)**: no dependencies
 - **Foundational (Phase 2)**: depends on Setup; BLOCKS all user stories
-- **User Stories (Phase 3–5)**: all depend on Foundational
+- **User Stories (Phase 3â€“5)**: all depend on Foundational
   - US1 and US2 touch `src/core/session.ts`; US2 must follow US1
   - US3 touches `src/cli/io.ts`, `render.ts`, and `main.ts`; it can start after US1 creates those files, and may run in parallel with US2 if staffed
 - **Polish (Phase 6)**: depends on all completed stories
 
 ### User Story Dependencies
 
-- **US1 (P1)**: no story dependencies — the MVP
+- **US1 (P1)**: no story dependencies â€” the MVP
 - **US2 (P2)**: extends `src/core/session.ts` from US1; not independently buildable without US1
 - **US3 (P3)**: extends CLI files from US1; error rendering is independent of US2
 
@@ -176,7 +176,7 @@ never shows a prompt.
 - Foundational: T010 and T012 (different test files) in parallel; T009 and T011 are sequential on `src/core/evaluator.ts` and `src/core/deck-parser.ts`
 - US1: T013 and T014 (different test files) in parallel; T016 and T017 (different files) in parallel
 - US2: T021 and T024 in parallel with each other once T022 is designed
-- US3: T025 alone, then T026–T028 sequentially on shared CLI files
+- US3: T025 alone, then T026â€“T028 sequentially on shared CLI files
 
 ---
 
@@ -206,11 +206,11 @@ Task: "Implement the renderer in src/cli/render.ts"
 
 ### Incremental Delivery
 
-1. Setup + Foundational → pure, tested domain
-2. US1 → MVP: full session with feedback and summary
-3. US2 → retry round, the stated learning loop
-4. US3 → production-quality error handling
-5. Polish → docs, scale proof, final gates
+1. Setup + Foundational â†’ pure, tested domain
+2. US1 â†’ MVP: full session with feedback and summary
+3. US2 â†’ retry round, the stated learning loop
+4. US3 â†’ production-quality error handling
+5. Polish â†’ docs, scale proof, final gates
 
 ### Notes
 
