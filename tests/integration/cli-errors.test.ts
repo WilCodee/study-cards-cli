@@ -1,4 +1,4 @@
-import { mkdirSync } from 'node:fs';
+import { mkdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { makeTempDir, runCli, writeDeck } from './helpers.js';
@@ -24,6 +24,7 @@ describe('deck and usage errors', () => {
     expect(result.status).toBe(1);
     expect(result.stdout).toBe('');
     expect(result.stderr).toContain('is a directory');
+    expect(result.stderr).toContain('Pass the path to a Markdown file');
   });
 
   it('reports a deck with no cards', () => {
@@ -61,6 +62,18 @@ describe('deck and usage errors', () => {
     expect(result.stderr).toContain('card at line 3 has no answer');
   });
 
+  it('reports a card with no question text', () => {
+    const dir = makeTempDir();
+    writeDeck(dir, '##   \nAnswer\n');
+
+    const result = runCli(['questions.md'], { cwd: dir });
+
+    expect(result.status).toBe(1);
+    expect(result.stdout).toBe('');
+    expect(result.stderr).toContain('card at line 1 has no question text');
+    expect(result.stderr).toContain('Add question text after the level-2 heading.');
+  });
+
   it('rejects an unknown flag with a usage error', () => {
     const result = runCli(['--bogus']);
 
@@ -85,12 +98,30 @@ describe('deck and usage errors', () => {
     expect(result.stdout).toContain('Usage:');
     expect(result.stdout).toContain('deck-path');
     expect(result.stdout).toContain('## What is the capital of France?');
+    expect(result.stdout).toContain('Answers are read from stdin');
   });
 
-  it('prints the version and exits 0', () => {
+  it('lets help win over invalid arguments', () => {
+    for (const args of [
+      ['--help', '--bogus'],
+      ['--help', 'a.md', 'b.md'],
+      ['-h', '--bogus'],
+    ]) {
+      const result = runCli(args);
+
+      expect(result.status).toBe(0);
+      expect(result.stderr).toBe('');
+      expect(result.stdout).toContain('Usage:');
+    }
+  });
+
+  it('prints the package version and exits 0', () => {
+    const pkg = JSON.parse(
+      readFileSync(new URL('../../package.json', import.meta.url), 'utf8'),
+    ) as { version: string };
     const result = runCli(['--version']);
 
     expect(result.status).toBe(0);
-    expect(result.stdout.trim()).toBe('1.0.0');
+    expect(result.stdout.trim()).toBe(pkg.version);
   });
 });

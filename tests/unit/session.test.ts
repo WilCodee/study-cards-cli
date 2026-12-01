@@ -125,6 +125,40 @@ describe('Session', () => {
     expect(session.report().stillMissed).toEqual([]);
   });
 
+  it('asks duplicate questions separately and retries only the missed card', () => {
+    const session = new Session(deckOf(['Same?', 'one'], ['Same?', 'two']));
+    const steps = play(session, ['wrong', 'two', 'one']);
+
+    const roundOne = steps.filter((step) => step.kind === 'question' && step.round === 1);
+    expect(roundOne).toHaveLength(2);
+    expect(roundOne.map((step) => (step.kind === 'question' ? step.card.index : -1))).toEqual([
+      0, 1,
+    ]);
+
+    const roundTwo = steps.filter((step) => step.kind === 'question' && step.round === 2);
+    expect(roundTwo).toHaveLength(1);
+    expect(roundTwo[0]?.kind === 'question' ? roundTwo[0].card.index : -1).toBe(0);
+    expect(session.report().stillMissed).toEqual([]);
+  });
+
+  it('processes each answer well under the 50 ms feedback goal', () => {
+    const pairs = Array.from(
+      { length: 200 },
+      (_, index) => [`Q${index}`, `A${index}`] as [string, string],
+    );
+    const session = new Session(deckOf(...pairs));
+    let slowest = 0;
+
+    for (let index = 0; index < pairs.length; index += 1) {
+      expect(session.next().kind).toBe('question');
+      const started = performance.now();
+      session.submit(`A${index}`);
+      slowest = Math.max(slowest, performance.now() - started);
+    }
+
+    expect(slowest).toBeLessThan(50);
+  });
+
   it('refuses to start with an empty deck', () => {
     expect(() => new Session(deckOf())).toThrow(/at least one card/);
   });

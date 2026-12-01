@@ -1,8 +1,12 @@
 import type { DeckError, RoundSummary, SessionReport } from '../core/types.js';
 import type { DeckFileReason } from './io.js';
 
+export function shouldUseColor(isTTY: boolean | undefined, noColor: string | undefined): boolean {
+  return isTTY === true && noColor === undefined;
+}
+
 function colorEnabled(): boolean {
-  return process.stdout.isTTY === true && !process.env.NO_COLOR;
+  return shouldUseColor(process.stdout.isTTY, process.env.NO_COLOR);
 }
 
 function paint(code: string, text: string): string {
@@ -77,11 +81,23 @@ export function fileError(reason: DeckFileReason, path: string): string {
         '',
       ].join('\n');
     case 'isDirectory':
-      return `Error: ${path} is a directory, not a Markdown deck\n`;
+      return [
+        `Error: ${path} is a directory, not a Markdown deck`,
+        'Pass the path to a Markdown file, for example: study-cards questions.md',
+        '',
+      ].join('\n');
     case 'permission':
-      return `Error: cannot read ${path}: permission denied\n`;
+      return [
+        `Error: cannot read ${path}: permission denied`,
+        'Check the file permissions or choose another deck.',
+        '',
+      ].join('\n');
     default:
-      return `Error: cannot read ${path}\n`;
+      return [
+        `Error: cannot read ${path}`,
+        'Check that the file exists and is readable, then try again.',
+        '',
+      ].join('\n');
   }
 }
 
@@ -107,6 +123,9 @@ export function validationErrors(errors: readonly DeckError[], path: string): st
     }
     if (error.code === 'EMPTY_ANSWER') {
       lines.push('Add the expected answer under the heading.');
+    }
+    if (error.code === 'EMPTY_QUESTION') {
+      lines.push('Add question text after the level-2 heading.');
     }
   }
   return `${lines.join('\n')}\n`;

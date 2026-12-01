@@ -75,14 +75,14 @@ and trims. An empty submission is always `incorrect` (FR-012).
 |---|---|---|
 | `number` | `1 \| 2` | Round ordinal. |
 | `cards` | `Card[]` | Cards to ask, in order. Round 1 = whole deck; round 2 = cards whose first-round verdict was `incorrect`. |
-| `position` | `number` | 0-based index of the card currently being asked. |
+| `position` | `number` | 0-based index of the card currently being asked. Advances after `submit()`. |
 | `results` | `AnswerResult[]` | One entry per answered card, appended in order. |
 
 **State transitions**
 
 ```text
-created --nextCard()--> asking --submit()--> answered --nextCard()--> asking ...
-answered --nextCard() (no cards left)--> roundComplete
+created --next()--> asking --submit()--> answered --next()--> asking ...
+answered --next() (no cards left)--> roundComplete
 roundComplete --(number === 1 && any incorrect)--> round 2 created
 roundComplete --(number === 1 && all correct)--> sessionComplete
 roundComplete --(number === 2)--> sessionComplete
@@ -114,8 +114,8 @@ Owns the mutable state behind the transitions above. Constructor takes a `Deck`.
 
 | Method | Behavior |
 |---|---|
-| `nextCard(): Card \| null` | Advances to the next card in the current round, or closes the round and returns `null` when exhausted. |
-| `submit(answer: string): AnswerResult` | Records the answer for the current card. Throws only on programmer error (no active card). |
+| `next(): SessionStep` | Returns a `question` step with the card, round, 1-based display position, and round total; a `roundComplete` step with the summary; or a `done` step with the final report. |
+| `submit(answer: string): AnswerResult` | Records the answer for the current card and advances the round position. Throws only on programmer error (no active card). |
 | `isFinished(): boolean` | True once the second round (or the only round) is complete. |
 | `report(): SessionReport` | Final totals. Only meaningful after `isFinished()`. |
 

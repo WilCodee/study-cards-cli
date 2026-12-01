@@ -53,7 +53,7 @@ enter raw mode; never write to the deck file; exit codes 0 (success), 1 (runtime
 or validation failure), 2 (usage error).
 
 **Scale/Scope**: decks up to roughly 1,000 cards; one local user, one session at a
-time; 8 source files; no configuration file, no plugins.
+time; 9 source files; no configuration file, no plugins.
 
 ## Constitution Check
 
@@ -61,7 +61,7 @@ time; 8 source files; no configuration file, no plugins.
 
 | Principle / Constraint | How the plan satisfies it | Status |
 |---|---|---|
-| I. Simplicity First (NON-NEGOTIABLE) | Zero runtime dependencies; no CLI framework, no Markdown library, no color library; 8 small source files; no config file, no plugin points | PASS |
+| I. Simplicity First (NON-NEGOTIABLE) | Zero runtime dependencies; no CLI framework, no Markdown library, no color library; 9 small source files; no config file, no plugin points | PASS |
 | II. Markdown Is the Only Source of Truth | Deck is a plain `.md` file opened read-only; no database, cache, or derived store; parser preserves the original text | PASS |
 | III. Clear and Predictable Terminal Experience | `--help` with examples (FR-019); answers on stdout, errors on stderr; exit codes 0/1/2; `NO_COLOR` and non-TTY handling; readline is closed on every exit path, no raw mode | PASS |
 | IV. Core Logic Must Be Testable and Tested | `src/core/**` imports no I/O; parser, evaluator, and session machine are unit-tested; CLI integration tests use temp dirs and piped streams | PASS |
@@ -92,13 +92,14 @@ specs/001-flashcard-review/
 
 ```text
 src/
+├── cli.ts                 # Executable entry: invokes run() from cli/main.ts
 ├── core/                  # Pure domain: no I/O imports allowed
 │   ├── types.ts           # Card, Deck, AnswerResult, RoundSummary, SessionReport
 │   ├── deck-parser.ts     # Markdown text -> Deck | DeckError[]
 │   ├── evaluator.ts       # normalize() + isCorrect()
 │   └── session.ts         # Session state machine: rounds, retry queue, report
 └── cli/
-    ├── main.ts            # Entry point: wiring, main loop, exit codes, signals
+    ├── main.ts            # Wiring, main loop, exit codes, signals
     ├── args.ts            # parseArgs wrapper + help text
     ├── io.ts              # readline answer reader and stream writer
     └── render.ts          # All user-facing strings and formatting
@@ -115,11 +116,13 @@ tests/
 questions.md               # Example deck at repo root (documentation only)
 ```
 
-**Structure Decision**: Single project. `src/core` holds every rule from the spec
-and imports nothing from `src/cli` or any Node I/O module, which is what makes
-Principle IV verifiable by inspection. `src/cli` is the only place that touches
-streams, `process`, and the filesystem. Tests mirror that split: `unit/` imports
-only `core/`, `integration/` runs the built binary.
+**Structure Decision**: Single project. `src/cli.ts` is the executable entrypoint
+that `bin` points at (`dist/cli.js`); it delegates to `run()` in `src/cli/main.ts`.
+`src/core` holds every rule from the spec and imports nothing from `src/cli` or any
+Node I/O module, which is what makes Principle IV verifiable by inspection.
+`src/cli` is the only place that touches streams, `process`, and the filesystem.
+Tests mirror that split: `unit/` imports only `core/`, `integration/` runs the
+built binary.
 
 ## Complexity Tracking
 

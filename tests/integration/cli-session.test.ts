@@ -83,4 +83,19 @@ describe('single-round session', () => {
     const after = createHash('sha256').update(readFileSync(path)).digest('hex');
     expect(after).toBe(before);
   });
+
+  it('asks duplicate questions separately and counts both (Edge Cases)', () => {
+    const dir = makeTempDir();
+    writeDeck(dir, '## Same?\n\none\n\n## Same?\n\ntwo\n');
+
+    const result = runCli(['questions.md'], { cwd: dir, input: 'wrong\ntwo\none\n' });
+
+    expect(result.status).toBe(0);
+    expect(result.stdout).toContain('Question 1 of 2');
+    expect(result.stdout).toContain('Question 2 of 2');
+    expect(result.stdout).toContain('Round 1 complete: 2 questions, 1 correct, 1 incorrect');
+    expect(result.stdout).toContain('Starting round 2 with the 1 question you missed.');
+    expect(result.stdout).toContain('Question 1 of 1');
+    expect(result.stdout).toContain('All questions answered correctly.');
+  });
 });

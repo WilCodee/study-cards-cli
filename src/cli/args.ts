@@ -16,6 +16,11 @@ export interface CliOptions {
 }
 
 export function parseCliArgs(argv: readonly string[]): CliOptions {
+  // Help wins over every other argument, including invalid ones (contracts/cli.md).
+  if (argv.includes('--help') || argv.includes('-h')) {
+    return { help: true, version: false, deckPath: DEFAULT_DECK_PATH };
+  }
+
   let parsed;
   try {
     parsed = parseArgs({
@@ -60,6 +65,11 @@ export function helpText(): string {
     'Deck format:',
     '  ## What is the capital of France?',
     '  Paris',
+    '',
+    'Input:',
+    '  Answers are read from stdin, one line per answer.',
+    '  Pipe answers to run a deck non-interactively:',
+    '    printf "Paris\\n" | study-cards questions.md',
     '',
     'Example:',
     '  study-cards questions.md',

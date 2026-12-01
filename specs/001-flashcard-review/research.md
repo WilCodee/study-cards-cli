@@ -111,15 +111,17 @@ Recorded in the contract as a documented limitation, not a bug.
 ## R7. Session architecture
 
 **Decision**: `src/core/session.ts` exports a `Session` class with mutable state
-and no I/O. Public surface: `nextCard()`, `submit(answer)`, `currentRound()`,
-`isFinished()`, `report()`. The class owns round composition (round 1 = whole deck,
-round 2 = missed cards in original order), the per-round counters, and the final
-report.
+and no I/O. Public surface: `next()`, `submit(answer)`, `isFinished()`, `report()`.
+`next()` returns a `question` step (card, round, 1-based display position, round
+total), a `roundComplete` step with the summary, or a `done` step with the final
+report. The class owns round composition (round 1 = whole deck, round 2 = missed
+cards in original order), the per-round counters, and the final report.
 
-**Rationale**: A class with five methods is the smallest thing that expresses
-"sequence of cards with a retry round". It is trivially unit-testable by calling
-`submit()` with strings. A generator would be elegant but harder for a maintainer
-to follow; a full reducer with effects would be more machinery than the flow needs.
+**Rationale**: A class with four methods is the smallest thing that expresses
+"sequence of cards with a retry round" while still letting the CLI print a summary
+at each round boundary. It is trivially unit-testable by calling `submit()` with
+strings. A generator would be elegant but harder for a maintainer to follow; a
+full reducer with effects would be more machinery than the flow needs.
 
 **Alternatives considered**: generator-driven session (`yield` prompts) — clever,
 less obvious; reducer + effects — overkill; orchestrating the rounds inside
@@ -185,8 +187,10 @@ an extra dependency and opinions the project does not need.
 ## R12. Distribution and offline behavior
 
 **Decision**: `pnpm build` produces `dist/`; `package.json` declares
-`"bin": { "study-cards": "dist/cli.js" }`, `"files": ["dist"]`, `"engines": { "node": ">=22.12.0" }`.
-No `postinstall`, no telemetry, no network calls at runtime.
+`"bin": { "study-cards": "dist/cli.js" }`, `"files": ["dist", "questions.md"]`,
+`"engines": { "node": ">=22.12.0" }`, and a `prepublishOnly` hook that runs the
+build. The bundled `questions.md` ships so the README's example deck works after
+install. No `postinstall`, no telemetry, no network calls at runtime.
 
 **Rationale**: Matches the constitution's distribution constraint and SC-001
 (install and run with one command).

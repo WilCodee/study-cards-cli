@@ -8,7 +8,8 @@
     "study-cards": "dist/cli.js"
   },
   "files": [
-    "dist"
+    "dist",
+    "questions.md"
   ],
   "engines": {
     "node": ">=22.12.0"
@@ -21,7 +22,8 @@
     "test": "vitest run",
     "lint": "eslint . && prettier --check .",
     "format": "prettier --write .",
-    "typecheck": "tsc --noEmit"
+    "prepublishOnly": "pnpm build",
+    "typecheck": "tsc --noEmit && tsc -p tsconfig.test.json"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

@@ -65,13 +65,12 @@ export class Session {
     }
 
     const card = round.cards[round.position] as Card;
-    round.position += 1;
     this.pending = card;
     return {
       kind: 'question',
       card,
       round: round.number,
-      position: round.position,
+      position: round.position + 1,
       total: round.cards.length,
     };
   }
@@ -82,13 +81,15 @@ export class Session {
       throw new Error('submit() called without a pending question');
     }
     this.pending = null;
+    const round = this.currentRound();
     const result: AnswerResult = {
       verdict: isCorrect(answer, card.answer) ? 'correct' : 'incorrect',
       submitted: answer,
       expected: card.answer,
       cardIndex: card.index,
     };
-    this.currentRound().results.push(result);
+    round.results.push(result);
+    round.position += 1;
     return result;
   }
 

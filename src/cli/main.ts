@@ -54,8 +54,8 @@ export async function run(argv: readonly string[]): Promise<number> {
 
   const session = new Session(parsed.deck);
   const terminal = new Terminal();
-  const total = parsed.deck.cards.length;
-  let answered = 0;
+  let roundAnswered = 0;
+  let roundTotal = 0;
   let interrupted = false;
 
   const onInterrupt = (): void => {
@@ -64,7 +64,9 @@ export async function run(argv: readonly string[]): Promise<number> {
     }
     interrupted = true;
     terminal.close();
-    terminal.error(`\n${interruptLine(answered, total)}`);
+    if (roundTotal > 0) {
+      terminal.error(`\n${interruptLine(roundAnswered, roundTotal)}`);
+    }
     process.exit(130);
   };
 
@@ -75,6 +77,8 @@ export async function run(argv: readonly string[]): Promise<number> {
     let step = session.next();
     while (step.kind !== 'done') {
       if (step.kind === 'question') {
+        roundTotal = step.total;
+        roundAnswered = step.position - 1;
         terminal.write(questionBlock(step.position, step.total, step.card.question));
         const answer = await terminal.ask('');
         if (answer === null) {
@@ -85,7 +89,7 @@ export async function run(argv: readonly string[]): Promise<number> {
         terminal.write(
           result.verdict === 'correct' ? correctLine() : incorrectLine(result.expected),
         );
-        answered += 1;
+        roundAnswered += 1;
       } else {
         terminal.write(roundSummaryLine(step.summary));
         if (step.summary.round === 1 && step.summary.missed.length > 0) {

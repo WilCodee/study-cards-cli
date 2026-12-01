@@ -37,6 +37,19 @@ command is `study-cards`:
 study-cards questions.md
 ```
 
+## Scripted input
+
+Answers are read from stdin, one line per answer, so the same deck can be driven
+non-interactively:
+
+```powershell
+"Paris`nTokyo" | node dist/cli.js questions.md
+```
+
+```sh
+printf 'Paris\nTokyo\n' | node dist/cli.js questions.md
+```
+
 ## Card syntax
 
 A level-2 heading (`##`) starts a question. Everything up to the next level-2
