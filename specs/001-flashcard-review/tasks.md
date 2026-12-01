@@ -1,4 +1,4 @@
-﻿---
+---
 
 description: "Task list for Terminal Flashcard Review Session"
 ---
@@ -39,7 +39,7 @@ Single project at repository root: `src/`, `tests/`, `specs/` per
 - [X] T004 [P] Configure ESLint in `eslint.config.js` (flat config, typescript-eslint recommended + eslint-config-prettier) and Prettier in `.prettierrc.json` (`singleQuote`, `printWidth: 100`, `trailingComma: all`, `endOfLine: lf`)
 - [X] T005 [P] Add `.gitignore` covering `node_modules/`, `dist/`, `coverage/`
 - [X] T006 Install dev dependencies with `pnpm add -D typescript vitest @types/node eslint @eslint/js typescript-eslint eslint-config-prettier prettier` and commit `pnpm-lock.yaml` (depends on T001)
-- [X] T007 Create the CI workflow in `.github/workflows/ci.yml`: Node 22, `pnpm install --frozen-lockfile`, `pnpm lint`, `pnpm typecheck`, `pnpm test` on push and pull request, failing the job on any error (constitution Â§Development Workflow & Quality Gates; depends on T001 and T006)
+- [X] T007 Create the CI workflow in `.github/workflows/ci.yml`: Node 22, `pnpm install --frozen-lockfile`, `pnpm lint`, `pnpm typecheck`, `pnpm test` on push and pull request, failing the job on any error (constitution §Development Workflow & Quality Gates; depends on T001 and T006)
 
 ---
 
@@ -48,7 +48,7 @@ Single project at repository root: `src/`, `tests/`, `specs/` per
 **Purpose**: Pure domain pieces every user story depends on. No I/O may appear in
 `src/core/**` (constitution Principle IV).
 
-**âš ï¸ CRITICAL**: No user story work can begin until this phase is complete
+**⚠️ CRITICAL**: No user story work can begin until this phase is complete
 
 - [X] T008 Create domain types in `src/core/types.ts` exactly as defined in data-model.md: `Card.question`, `Card.answer`, `Card.line`, `Card.index`; `Deck.path`, `Deck.title`, `Deck.cards`; `DeckError.code`, `DeckError.line`, `DeckError.message`; `ParseResult` union; `AnswerResult.verdict`, `.submitted`, `.expected`, `.cardIndex`
 - [X] T009 Implement `normalize()` and `isCorrect()` in `src/core/evaluator.ts` following the comparison rules in `contracts/deck-format.md` (NFD, strip `\p{M}`, lowercase, collapse whitespace, trim; empty submission never matches)
@@ -60,7 +60,7 @@ Single project at repository root: `src/`, `tests/`, `specs/` per
 
 ---
 
-## Phase 3: User Story 1 - Review a deck from start to finish (Priority: P1) ðŸŽ¯ MVP
+## Phase 3: User Story 1 - Review a deck from start to finish (Priority: P1) 🎯 MVP
 
 **Goal**: Load a deck, ask one question at a time, give immediate right/wrong
 feedback with the expected answer, and print a round summary.
@@ -69,7 +69,7 @@ feedback with the expected answer, and print a round summary.
 correctly and one incorrectly, and confirm three prompts with positions, three
 immediate verdicts, and a summary of `3 questions, 2 correct, 1 incorrect`.
 
-### Tests for User Story 1 âš ï¸
+### Tests for User Story 1 ⚠️
 
 > Write these tests FIRST and confirm they fail before implementing
 
@@ -98,7 +98,7 @@ those cards and show both rounds in the final report.
 exactly those two in original order, then a final report lists both rounds and the
 still-missed cards.
 
-### Tests for User Story 2 âš ï¸
+### Tests for User Story 2 ⚠️
 
 - [X] T021 [P] [US2] Write failing unit tests for round composition in `tests/unit/session.test.ts`: round 2 equals round-1 incorrect cards in deck order, no round 2 when everything is correct, session ends after round 2, and `RoundSummary.missed` and `SessionReport.stillMissed` match `data-model.md`
 
@@ -121,7 +121,7 @@ named file, the offending line, and correct exit codes.
 question that has no answer; each prints an actionable message, exits non-zero, and
 never shows a prompt.
 
-### Tests for User Story 3 âš ï¸
+### Tests for User Story 3 ⚠️
 
 - [X] T025 [P] [US3] Write failing integration tests in `tests/integration/cli-errors.test.ts`: missing file (`ENOENT`), path that is a directory (`EISDIR`), cardless deck, card with no answer, several malformed cards at once, unknown flag, and two positionals; assert stderr content, empty stdout before the prompt, and exit codes `1` or `2`
 
@@ -139,8 +139,8 @@ never shows a prompt.
 
 **Purpose**: Documentation, scale validation, and final gates
 
-- [X] T029 [P] Add the example deck `questions.md`, the usage section of `README.md` (install, one-command run, card syntax, exit codes), and `CHANGELOG.md` with the initial `1.0.0` entry (constitution Â§Development Workflow & Quality Gates)
-- [X] T030 [P] Add the scale test in `tests/integration/cli-scale.test.ts`: 200 generated cards, piped answers, assert completion and correct totals, and assert startup stays within the 200 ms goal recorded in `plan.md` Â§Technical Context (SC-007)
+- [X] T029 [P] Add the example deck `questions.md`, the usage section of `README.md` (install, one-command run, card syntax, exit codes), and `CHANGELOG.md` with the initial `1.0.0` entry (constitution §Development Workflow & Quality Gates)
+- [X] T030 [P] Add the scale test in `tests/integration/cli-scale.test.ts`: 200 generated cards, piped answers, assert completion and correct totals, and assert startup stays within the 200 ms goal recorded in `plan.md` §Technical Context (SC-007)
 - [X] T031 Add the read-only assertion to `tests/integration/cli-session.test.ts`: hash the deck before and after a session and after an interrupt, and assert it is unchanged (FR-017)
 - [X] T032 Verify `src/core/**` imports no `node:fs`, `node:readline`, or `node:process`, and that no runtime dependency was added to `package.json`
 - [X] T033 Run every scenario in `specs/001-flashcard-review/quickstart.md` against the `dist/cli.js` output from `pnpm build`, then run `pnpm lint`, `pnpm typecheck`, and `pnpm test`; fix any discrepancy found in `src/` or `tests/`
@@ -153,14 +153,14 @@ never shows a prompt.
 
 - **Setup (Phase 1)**: no dependencies
 - **Foundational (Phase 2)**: depends on Setup; BLOCKS all user stories
-- **User Stories (Phase 3â€“5)**: all depend on Foundational
+- **User Stories (Phase 3–5)**: all depend on Foundational
   - US1 and US2 touch `src/core/session.ts`; US2 must follow US1
   - US3 touches `src/cli/io.ts`, `render.ts`, and `main.ts`; it can start after US1 creates those files, and may run in parallel with US2 if staffed
 - **Polish (Phase 6)**: depends on all completed stories
 
 ### User Story Dependencies
 
-- **US1 (P1)**: no story dependencies â€” the MVP
+- **US1 (P1)**: no story dependencies — the MVP
 - **US2 (P2)**: extends `src/core/session.ts` from US1; not independently buildable without US1
 - **US3 (P3)**: extends CLI files from US1; error rendering is independent of US2
 
@@ -176,7 +176,7 @@ never shows a prompt.
 - Foundational: T010 and T012 (different test files) in parallel; T009 and T011 are sequential on `src/core/evaluator.ts` and `src/core/deck-parser.ts`
 - US1: T013 and T014 (different test files) in parallel; T016 and T017 (different files) in parallel
 - US2: T021 and T024 in parallel with each other once T022 is designed
-- US3: T025 alone, then T026â€“T028 sequentially on shared CLI files
+- US3: T025 alone, then T026–T028 sequentially on shared CLI files
 
 ---
 
@@ -206,11 +206,11 @@ Task: "Implement the renderer in src/cli/render.ts"
 
 ### Incremental Delivery
 
-1. Setup + Foundational â†’ pure, tested domain
-2. US1 â†’ MVP: full session with feedback and summary
-3. US2 â†’ retry round, the stated learning loop
-4. US3 â†’ production-quality error handling
-5. Polish â†’ docs, scale proof, final gates
+1. Setup + Foundational → pure, tested domain
+2. US1 → MVP: full session with feedback and summary
+3. US2 → retry round, the stated learning loop
+4. US3 → production-quality error handling
+5. Polish → docs, scale proof, final gates
 
 ### Notes
 
@@ -219,3 +219,19 @@ Task: "Implement the renderer in src/cli/render.ts"
 - Commit after each task or logical group
 - Stop at any checkpoint to validate a story independently
 - Open spec gaps that must NOT be settled by a test: punctuation sensitivity in FR-011 (A1), round-2 card identity for duplicate questions (A5), and refusal of decks that mix valid and invalid cards (U2). Resolve them in `spec.md` first, then add the corresponding assertions to T010, T021, and T025
+---
+
+## Phase 7: Convergence
+
+- [ ] T034 Make `--help`/`-h` win over invalid arguments per `contracts/cli.md` L22 (`contradicts`): pre-scan `argv` for help before `parseArgs` validation, and add integration tests for `--help --bogus` and `--help a.md b.md` expecting exit `0`, help on stdout, and empty stderr
+- [ ] T035 Fix the interrupt notice to report the current round's answered and total counts per FR-020 and `contracts/cli.md` L134 (`contradicts`): track per-round progress from `SessionStep` instead of the cumulative `answered` counter and deck total, and add a SIGINT regression test asserting exit `130`, the notice, and an unchanged deck hash (closing T031's missing after-interrupt assertion)
+- [ ] T036 Add the missing performance assertions per `plan.md` §Technical Context, T030, and SC-007 (`partial`): measure time to first question (<200 ms) and per-answer processing (<50 ms) for a 200-card deck, and replace the flaky full-run `<5000 ms` bound
+- [ ] T037 Align `Session` with `data-model.md` §Session and T015/T022 (`contradicts`): expose `nextCard(): Card | null`, make `Round.position` a 0-based index of the current card, and make `report()` meaningful only after `isFinished()` — or update the design reference to the implemented step-based API
+- [ ] T038 Typecheck the test suite per Constitution III and V (`missing`): add a test tsconfig (or include `tests/**/*.ts` in the typecheck script) with Vitest types, wire it into `pnpm typecheck` and CI, and fix any resulting errors
+- [ ] T039 Add duplicate-question coverage per `spec.md` Edge Cases (`missing`): assert two identical questions are both asked and counted, and that round 2 identifies them by `Card.index` rather than text, in unit and integration tests
+- [ ] T040 Make filesystem and validation errors actionable per Constitution IV (`partial`): add next-step hints for directory, permission, unreadable, and `EMPTY_QUESTION` errors in `src/cli/render.ts`, use `DeckError.message` consistently, and extend `tests/integration/cli-errors.test.ts`
+- [ ] T041 Resolve the non-interactive scriptability gap per Constitution IV (`partial`): document the existing piped-stdin path in `README.md` and `--help` (or record an explicit constitution/spec exception), keeping the integration tests that prove scripted input works
+- [ ] T042 Fix `NO_COLOR` detection per `plan.md` §Technical Constraints (`contradicts`): treat `NO_COLOR` as set when `process.env.NO_COLOR !== undefined`, including an empty value, and add a focused test for the color gate
+- [ ] T043 Single-source the CLI version per maintainability (`partial`): derive `--version` from `package.json` or add a test asserting `VERSION` equals the package version so the two cannot drift
+- [ ] T044 Add a publish build hook and fix example-deck packaging per Constitution Technical Constraints (`missing`): add `prepublishOnly`/`prepare` to run `pnpm build`, and either include `questions.md` in `files` or reword the README's `bundled example deck` claim
+- [ ] T045 Reconcile the plan source layout with the implemented entrypoint per `plan.md` §Project Structure (`contradicts`): document `src/cli.ts` as the `dist/cli.js` entrypoint, or fold it into `main.ts` and update `contracts/cli.md` and `bin` consistently
